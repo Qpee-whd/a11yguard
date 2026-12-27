@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 秋季选课 · 校园教务中心</title>
+<style>
+body { margin:0; background:#eef3f9; color:#243449; font-family:"Microsoft YaHei",sans-serif; line-height:1.7; }
+header { padding:28px; background:#163456; color:#ffffff; }
+main { max-width:960px; margin:24px auto; padding:0 20px; }
+h1 { margin:6px 0; font-size:32px; }
+h2 { font-size:24px; }
+h3 { font-size:20px; }
+h4 { font-size:14px; }
+.banner { padding:24px; border-radius:16px; background:#ffffff; margin-bottom:20px; }
+.notice { padding:18px; background:#fff7df; border-left:5px solid #dc9c26; border-radius:8px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+.course { padding:22px; border:1px solid #dbe4f0; border-radius:14px; background:#ffffff; }
+.code { font-size:12px; letter-spacing:2px; color:#48617e; }
+.faint { color:#b8bdc5; background-color:#ffffff; font-size:17px; }
+.deadline { color:#c5b991; background-color:#fff7df; font-size:20px; font-weight:bold; }
+.fake { display:block; margin-top:18px; padding:14px 20px; background:#e7f0ff; color:#41628a; border:0; border-radius:8px; cursor:pointer; font:inherit; text-align:center; }
+button { padding:14px 20px; background:#163456; color:#ffffff; border:0; border-radius:8px; font:inherit; }
+button:disabled { opacity:1; }
+.refresh { margin-left:10px; vertical-align:middle; }
+.stats { display:flex; flex-wrap:wrap; gap:24px; padding:18px 0; }
+.stat { min-width:120px; }
+.number { display:block; font-size:28px; font-weight:bold; color:#163456; }
+footer { padding:24px; text-align:center; color:#48617e; }
+img { display:block; width:100%; max-height:150px; object-fit:cover; border-radius:8px; background:#e7f0ff; }
+.campus-map { width:100%; max-width:520px; margin-top:16px; border:1px solid #dbe4f0; }
+</style>
+</head>
+<body>
+<header>
+<div>校园教务中心 / COURSE SELECTION</div>
+<h1>2026 秋季选课</h1>
+<p>把兴趣写进课表，让每一次选择都有方向。</p>
+</header>
+<main>
+<section class="banner">
+<h2>选课办理大厅</h2>
+<p>欢迎来到秋季学期选课页面。请先查看课程安排，再确认学分与上课时间。</p>
+<div class="stats">
+<div class="stat"><span class="number">3 门</span>推荐课程</div>
+<div class="stat"><span class="number">6 学分</span>建议选修学分</div>
+<div class="stat"><span class="number">09 / 15</span>本轮截止日期</div>
+</div>
+<div class="notice">
+<strong>重要选课提醒</strong>
+<p class="deadline">9 月 15 日 18:00 截止，逾期将无法提交选课申请！</p>
+<p style="color:#c5b991;background-color:#fff7df;font-size:17px">请务必核对课程时间；课程冲突可能导致选课失败。</p>
+</div>
+<img class="campus-map" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='220' viewBox='0 0 760 220'%3E%3Crect width='760' height='220' rx='18' fill='%23e7f0ff'/%3E%3Cpath d='M60 170h640M110 55v115M260 42v128M430 60v110M610 45v125' stroke='%239bb4d0' stroke-width='12'/%3E%3Ccircle cx='260' cy='42' r='24' fill='%23dc9c26'/%3E%3Ctext x='290' y='50' font-size='24' fill='%23163456'%3E选课办理大厅%3C/text%3E%3C/svg%3E">
+</section>
+<section class="banner">
+<h4>课程筛选与服务</h4>
+<p class="faint">以下课程面向全校学生开放，名额有限，请及时完成选择。</p>
+<label for="semester">当前学期</label>
+<select id="semester"><option>2026—2027 学年第一学期</option></select>
+<button class="refresh" title="刷新课程列表" tabindex="9">刷新</button>
+<div class="fake" onclick="location.hash='course-list'" data-href="#course-list" tabindex="2">跳转到课程列表</div>
+</section>
+<section>
+<h4>本学期推荐课程</h4>
+<div class="grid" id="course-list">
+<article class="course">
+<div class="code">CS101 · 2 学分</div>
+<h3>人工智能导论</h3>
+<p class="faint">从生活中的智能应用出发，认识机器学习与人工智能的基础概念。</p>
+<p style="color:#b8bdc5;background-color:#ffffff">周二 14:00—15:35 · 科技楼 A201</p>
+<p>任课教师：陈老师 · 剩余名额：12</p>
+<div class="fake" onclick="void(0)" tabindex="5">选择人工智能导论</div>
+</article>
+<article class="course">
+<div class="code">DS102 · 2 学分</div>
+<h3>数据可视化</h3>
+<p class="faint">学习用图表表达信息，让复杂数据变得直观、清晰并易于理解。</p>
+<p style="color:#b8bdc5;background-color:#ffffff">周四 10:00—11:35 · 信息楼 B305</p>
+<p>任课教师：李老师 · 剩余名额：8</p>
+<div class="fake" onclick="void(0)" tabindex="3">选择数据可视化</div>
+</article>
+<article class="course">
+<div class="code">UX103 · 2 学分</div>
+<h3>无障碍网页设计</h3>
+<p class="faint">关注不同使用者的需要，学习设计更容易阅读和操作的网页。</p>
+<p style="color:#b8bdc5;background-color:#ffffff">周五 08:00—09:35 · 设计楼 C108</p>
+<p>任课教师：王老师 · 剩余名额：20</p>
+<div class="fake" onclick="void(0)" tabindex="1">选择无障碍网页设计</div>
+</article>
+</div>
+</section>
+<section class="banner" style="margin-top:24px">
+<h5>选课确认与咨询</h5>
+<p class="faint">提交前请再次核对个人培养方案，确认课程安排与学分要求。</p>
+<div class="fake" onclick="void(0)">确认并提交本轮选课</div>
+<p>选课咨询：教务中心 · 工作日 09:00—17:00</p>
+<p style="color:#b8bdc5;background-color:#ffffff">本页面为无障碍检查演示样例，刻意保留低对比度、标题跳级、空按钮和键盘操作问题；不连接真实选课业务。</p>
+</section>
+</main>
+<footer>校园教务中心 · 2026 秋季学期选课服务</footer>
+</body>
+</html>

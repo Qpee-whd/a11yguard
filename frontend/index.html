@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A11yGuard · 无障碍体检官</title><link rel="stylesheet" href="/styles.css"><script src="/app.js?v=single-snapshot-4" defer></script></head>
+<body><a class="skip" href="#htmlInput">跳到 HTML 输入</a>
+<div class="topbar"><a class="brand" href="/">◈ A11yGuard <span>无障碍体检官</span></a><span class="badge">本地运行 · 无 Key 可用</span></div>
+<main>
+<header class="hero"><p class="eyebrow">ACCESSIBILITY WORKBENCH / GH-05</p><h1>让每一个人，<br>都能使用你的网页。</h1><p>从一页 HTML 开始，发现可读性与操作障碍。用确定性规则定位问题，<br class="wide">在安全预览中检查修复，再由你确认结果。</p><div class="steps" aria-label="操作流程"><span>01 导入页面</span><span>02 审计定位</span><span>03 修复预览</span><span>04 复核导出</span></div></header>
+<section class="card input-card" aria-labelledby="inputTitle"><div class="section-head"><div><p class="eyebrow">01 / INPUT</p><h2 id="inputTitle">导入待检查页面</h2></div><span class="badge">1 套离线样例</span></div>
+<div class="toolbar snapshots" aria-label="离线样例"><button data-snapshot="01-campus-course.html">教务选课</button></div>
+<label for="htmlInput">HTML 源码 <span class="muted">· 粘贴或载入本地文件，最大 1 MB</span></label><textarea id="htmlInput" rows="11" spellcheck="false"></textarea>
+<div class="toolbar"><label class="file-label" for="fileInput">上传 .html 文件</label><input id="fileInput" type="file" accept=".html,text/html"><button id="auditBtn" class="primary">开始确定性审计 →</button></div>
+<details><summary>通过公开 URL 导入</summary><div class="toolbar"><label for="urlInput">网页地址</label><input id="urlInput" type="url" placeholder="https://example.com"><button id="urlBtn">抓取并审计</button></div><p class="muted">仅抓取公开 HTTP/HTTPS 静态页面，拒绝内网地址及重定向。页面内容保存在本机。</p></details>
+<p id="status" role="status" aria-live="polite">正在载入离线样例…</p><p class="notice coverage" id="coverageNotice">颜色检查包括内联样式与嵌入样式表中的简单选择器；不包含外部 CSS、组合选择器、动态布局或真实辅助技术测试，结果不代表 WCAG 合规认证。</p><div class="stages" aria-label="审计四阶段进度"><span id="stage-parse" class="stage">① 解析</span><span id="stage-rules" class="stage">② 规则</span><span id="stage-score" class="stage">③ 评分</span><span id="stage-done" class="stage">④ 完成</span></div><details id="traceBox"><summary>执行记录 / SSE</summary><ol id="trace"></ol></details>
+</section>
+<section id="result" class="hidden" aria-label="审计结果">
+<div class="section-head"><div><p class="eyebrow">02 / AUDIT</p><h2 tabindex="-1" id="resultTitle">审计结果</h2></div><span id="findingCount" class="badge"></span></div>
+<p class="notice">这是静态 HTML 核心规则检查与模拟读屏，不代表完整 WCAG 合规认证。外部 CSS、动态 DOM 和真实辅助技术行为仍需人工测试。</p>
+<div class="card"><div class="section-head"><h3>四维健康分</h3><span class="badge">代码精算 · 规则启发式评分</span></div><div id="scores" class="score-grid"></div><p class="muted">权重：可感知 30% · 可操作 30% · 可理解 25% · 稳健 15%。分数仅用于比较本工具的检查结果。</p></div>
+<div class="grid"><article class="card"><div class="section-head"><h3>问题清单</h3><label for="ruleFilter">筛选 <select id="ruleFilter"><option value="all">全部规则</option><option value="contrast">颜色对比度</option><option value="image-alt">图片说明</option><option value="name">控件名称</option><option value="keyboard">键盘操作</option><option value="focus-order">焦点顺序</option><option value="heading-order">标题层级</option></select></label></div><div id="findings"></div></article>
+<article class="card source-card"><h3>源码定位</h3><p class="muted">点击问题中的行号定位原始源码。</p><pre id="sourceCode" tabindex="0" aria-label="原始 HTML 行号定位"></pre></article></div>
+<div class="grid"><article class="card"><h3>Tab 焦点路径</h3><p class="muted">按静态 tabindex 与 DOM 顺序推算，点击可定位元素。</p><ol id="focusPath"></ol></article><article class="card"><div class="section-head"><h3>模拟读屏序列</h3><button id="speakBtn">朗读序列</button></div><p class="muted">本地模板解说 · 不是屏幕阅读器实测</p><ol id="reader"></ol></article></div>
+<div class="card"><h3>对比度证据</h3><div class="table-wrap"><table><thead><tr><th>元素</th><th>前景 / 背景</th><th>对比度</th><th>阈值</th><th>结果</th><th>建议前景色</th></tr></thead><tbody id="contrast"></tbody></table></div></div>
+<section class="card" aria-labelledby="repairTitle"><p class="eyebrow">03 / REPAIR & REVIEW</p><div class="section-head"><h2 id="repairTitle">AI 辅助修复、预览与人工复核</h2><span class="badge">AI 辅助演示 · 待人确认</span></div><p>借助 AI 生成修复草案，自动处理可修复的规则问题，并清除脚本与事件。图片描述和控件名称只是草案，请结合原页面含义核对。</p><div class="toolbar"><button id="repairBtn" class="primary">借助 AI 生成安全修复补丁</button><span id="patchStatus" class="muted">尚未生成 AI 修复补丁</span></div>
+<div id="repairContent" class="hidden"><div class="previews"><div><h3>修复前 · 只读沙箱</h3><iframe title="修复前页面的安全预览" id="before" sandbox="" referrerpolicy="no-referrer"></iframe></div><div><h3>修复后 · 只读沙箱</h3><iframe title="修复后页面的安全预览" id="after" sandbox="" referrerpolicy="no-referrer"></iframe></div></div><details open><summary>源码差异 / Unified Diff</summary><pre id="diff" tabindex="0"></pre></details>
+<label class="review" for="reviewCheck"><input id="reviewCheck" type="checkbox">我已核对图片说明、按钮含义及修复结果，确认可以导出</label><div class="toolbar"><button id="reviewBtn" disabled>确认人工复核</button><button id="exportBtn" class="primary" disabled>下载修复后的 HTML ↓</button></div></div></section>
+</section><footer>A11yGuard · 学生实战 MVP / 确定性审计 + 本地语义模板 + 人工复核<br>本地 API 文档：<a href="/docs" target="_blank" rel="noopener">打开交互式接口文档 ↗</a></footer>
+</main></body></html>

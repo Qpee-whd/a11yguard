@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: a11yguard-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn a11yguard.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: A11YGUARD_DB
+        value: /tmp/a11yguard.sqlite3

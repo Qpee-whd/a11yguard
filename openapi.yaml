@@ -1,0 +1,421 @@
+openapi: 3.1.0
+info:
+  title: A11yGuard
+  version: 0.1.0
+paths:
+  /api/health:
+    get:
+      summary: Health
+      operationId: health_api_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/audits:
+    post:
+      summary: Create Audit
+      operationId: create_audit_api_audits_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuditRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      summary: List Audits
+      operationId: list_audits_api_audits_get
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/audits/url:
+    post:
+      summary: Audit Url
+      operationId: audit_url_api_audits_url_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UrlRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/audits/{task_id}/stream:
+    get:
+      summary: Audit Stream
+      operationId: audit_stream_api_audits__task_id__stream_get
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Task Id
+      - name: Last-Event-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Last-Event-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/repairs:
+    post:
+      summary: Create Repair
+      operationId: create_repair_api_repairs_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/repairs/{patch_id}/preview/{side}:
+    get:
+      summary: Preview Repair
+      operationId: preview_repair_api_repairs__patch_id__preview__side__get
+      parameters:
+      - name: patch_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: side
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [before, after]
+      responses:
+        '200':
+          description: Sanitized sandbox preview
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Repair patch not found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/repairs/{patch_id}/review:
+    post:
+      summary: Review Repair
+      operationId: review_repair_api_repairs__patch_id__review_post
+      parameters:
+      - name: patch_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Patch Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/repairs/{patch_id}/export:
+    post:
+      summary: Export Repair
+      operationId: export_repair_api_repairs__patch_id__export_post
+      parameters:
+      - name: patch_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Patch Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/audits/{task_id}:
+    get:
+      summary: Get Audit
+      operationId: get_audit_api_audits__task_id__get
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Task Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /:
+    get:
+      summary: Index
+      operationId: index__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /app.js:
+    get:
+      summary: App Js
+      operationId: app_js_app_js_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /styles.css:
+    get:
+      summary: Styles Css
+      operationId: styles_css_styles_css_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /snapshots/{filename}:
+    get:
+      summary: Snapshot
+      operationId: snapshot_snapshots__filename__get
+      parameters:
+      - name: filename
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Filename
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/snapshots:
+    get:
+      summary: List Snapshots
+      operationId: list_snapshots_api_snapshots_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    AuditRequest:
+      properties:
+        html:
+          type: string
+          maxLength: 1000000
+          minLength: 1
+          title: Html
+        source:
+          type: string
+          enum:
+          - paste
+          - url
+          - upload
+          - snapshot
+          - test
+          title: Source
+          default: paste
+      additionalProperties: false
+      type: object
+      required:
+      - html
+      title: AuditRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    RepairRequest:
+      properties:
+        html:
+          type: string
+          maxLength: 1000000
+          minLength: 1
+          title: Html
+        finding_ids:
+          items:
+            type: string
+            maxLength: 128
+            pattern: ^(contrast|image-alt|name|keyboard|focus-order|heading-order)-[1-9][0-9]*$
+          type: array
+          maxItems: 1000
+          title: Finding Ids
+        task_id:
+          anyOf:
+          - type: string
+            maxLength: 128
+            minLength: 1
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_-]*$
+          - type: 'null'
+          title: Task Id
+      additionalProperties: false
+      type: object
+      required:
+      - html
+      title: RepairRequest
+    ReviewRequest:
+      properties:
+        approved:
+          type: boolean
+          title: Approved
+      additionalProperties: false
+      type: object
+      required:
+      - approved
+      title: ReviewRequest
+    UrlRequest:
+      properties:
+        url:
+          type: string
+          maxLength: 2083
+          minLength: 1
+          format: uri
+          title: Url
+      type: object
+      required:
+      - url
+      title: UrlRequest
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
